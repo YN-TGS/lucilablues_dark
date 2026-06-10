@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucila Blues</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --negro:     #0a0a0a;
+      --gris-prof: #111118;
+      --gris-med:  #1c1c26;
+      --azul-prof: #0d1b2a;
+      --azul:      #1a3550;
+      --azul-acc:  #2a5f8f;
+      --dorado:    #c9a84c;
+      --dorado-cl: #e8c96a;
+      --blanco:    #f0ece4;
+      --gris-text: #9a9090;
+      --rojo-blues:#8b1a1a;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--negro);
+      color: var(--blanco);
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── RUIDO DE FONDO ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.35;
+    }
+
+    /* ══════════════════════════════
+       HERO
+    ══════════════════════════════ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 30% 60%, rgba(26,53,80,0.6) 0%, transparent 60%),
+        radial-gradient(ellipse at 70% 30%, rgba(139,26,26,0.25) 0%, transparent 55%),
+        var(--negro);
+    }
+
+    /* Imagen placeholder hero */
+    #hero .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('img/hero.jpg') center/cover no-repeat;
+      opacity: 0.18;
+      filter: grayscale(60%) sepia(20%);
+    }
+
+    /* Líneas decorativas */
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 2rem;
+      animation: fadeUp 1.2s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-eyebrow {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.5em;
+      color: var(--dorado);
+      text-transform: uppercase;
+      animation: fadeUp 1.2s 0.2s ease both;
+    }
+
+    .hero-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(5rem, 14vw, 11rem);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 0.85;
+      color: var(--blanco);
+      text-shadow: 0 0 80px rgba(201,168,76,0.3), 0 4px 30px rgba(0,0,0,0.8);
+      animation: fadeUp 1.2s 0.1s ease both;
+    }
+
+    .hero-logo span {
+      display: block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3.5rem);
+      letter-spacing: 0.6em;
+      font-style: normal;
+      color: var(--dorado);
+      margin-top: 0.3rem;
+    }
+
+    .hero-sub {
+      font-family: 'Crimson Pro', serif;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--gris-text);
+      max-width: 480px;
+      animation: fadeUp 1.2s 0.35s ease both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 1.2s 0.5s ease both;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.25em;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--dorado);
+      color: var(--negro);
+      border: 2px solid var(--dorado);
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--dorado);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--blanco);
+      border: 2px solid rgba(240,236,228,0.3);
+    }
+    .btn-ghost:hover {
+      border-color: var(--dorado);
+      color: var(--dorado);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--gris-text);
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(var(--dorado), transparent);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ══════════════════════════════
+       NAV
+    ══════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      padding: 1.2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(var(--negro), transparent);
+      transition: background 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--dorado);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      color: var(--gris-text);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--dorado); }
+
+    /* ══════════════════════════════
+       SECCIONES GENÉRICAS
+    ══════════════════════════════ */
+    section {
+      padding: 6rem 2rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-tag {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.5em;
+      color: var(--dorado);
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.1;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--dorado), transparent);
+      margin: 1.5rem auto 0;
+    }
+
+    /* ══════════════════════════════
+       SOBRE LA BANDA
+    ══════════════════════════════ */
+    #sobre {
+      background:
+        radial-gradient(ellipse at 80% 50%, rgba(26,53,80,0.3) 0%, transparent 60%),
+        var(--gris-prof);
+    }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .sobre-img-wrap {
+      position: relative;
+    }
+
+    .sobre-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border: 1px solid rgba(201,168,76,0.2);
+      z-index: 0;
+    }
+
+    .sobre-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(40%) sepia(15%);
+      position: relative;
+      z-index: 1;
+      background: var(--azul) url('img/banda.jpg') center/cover no-repeat;
+    }
+
+    /* placeholder cuando no hay foto */
+    .img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--azul-prof), var(--gris-med));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--azul-acc);
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.2em;
+      font-size: 0.8rem;
+      gap: 0.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .img-placeholder svg { opacity: 0.3; }
+
+    .sobre-text p {
+      color: rgba(240,236,228,0.75);
+      margin-bottom: 1.25rem;
+      font-size: 1.05rem;
+    }
+
+    .sobre-text p:first-of-type::first-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-style: italic;
+      float: left;
+      line-height: 0.75;
+      margin-right: 0.1em;
+      color: var(--dorado);
+    }
+
+    /* ══════════════════════════════
+       BANDA / INTEGRANTES
+    ══════════════════════════════ */
+    #banda {
+      background: var(--negro);
+    }
+
+    .miembros-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
+    }
+
+    /* Fila 1: 3 cards ocupan 2 columnas cada una (de 6 total) */
+    .miembro-card:nth-child(1) { grid-column: 1 / 3; }
+    .miembro-card:nth-child(2) { grid-column: 3 / 5; }
+    .miembro-card:nth-child(3) { grid-column: 5 / 7; }
+
+    /* Fila 2: 2 cards centradas - col 2-4 y 4-6 con offset de 1 */
+    .miembro-card:nth-child(4) { grid-column: 2 / 4; }
+    .miembro-card:nth-child(5) { grid-column: 4 / 6; }
+
+    .miembro-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--gris-med);
+    }
+
+    .miembro-foto {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(50%) sepia(20%);
+      transition: filter 0.5s, transform 0.5s;
+      background: linear-gradient(160deg, var(--azul-prof), var(--gris-med));
+    }
+
+    .miembro-card:hover .miembro-foto {
+      filter: grayscale(10%) sepia(5%);
+      transform: scale(1.04);
+    }
+
+    /* foto placeholder */
+    .foto-ph {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, var(--azul-prof), var(--gris-med));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.5s;
+    }
+    .miembro-card:hover .foto-ph { transform: scale(1.04); }
+
+    .foto-ph svg { opacity: 0.15; }
+
+    .miembro-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 2rem 1.5rem 1.5rem;
+      background: linear-gradient(transparent, rgba(10,10,10,0.97) 50%);
+      transform: translateY(55%);
+      transition: transform 0.4s ease;
+    }
+
+    .miembro-card:hover .miembro-overlay {
+      transform: translateY(0);
+    }
+
+    .miembro-nombre {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      margin-bottom: 0.2rem;
+    }
+
+    .miembro-rol {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      color: var(--dorado);
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    .miembro-bio {
+      font-size: 0.9rem;
+      color: rgba(240,236,228,0.7);
+      line-height: 1.55;
+    }
+
+    /* ══════════════════════════════
+       MÚSICA / VIDEOS
+    ══════════════════════════════ */
+    #musica {
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(139,26,26,0.15) 0%, transparent 55%),
+        var(--gris-prof);
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .video-card {
+      background: var(--gris-med);
+      border: 1px solid rgba(201,168,76,0.1);
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .video-card:hover {
+      border-color: rgba(201,168,76,0.4);
+      transform: translateY(-4px);
+    }
+
+    .video-thumb {
+      position: relative;
+      padding-top: 56.25%;
+      overflow: hidden;
+      cursor: pointer;
+      display: block;
+      text-decoration: none;
+    }
+
+    .video-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease, filter 0.4s ease;
+      filter: brightness(0.75) sepia(20%);
+    }
+
+    .video-card:hover .video-thumb img {
+      transform: scale(1.04);
+      filter: brightness(0.55) sepia(10%);
+    }
+
+    .video-play-btn {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64px; height: 64px;
+      background: rgba(201,168,76,0.92);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s, transform 0.3s;
+      z-index: 2;
+    }
+
+    .video-card:hover .video-play-btn {
+      background: var(--dorado);
+      transform: translate(-50%, -50%) scale(1.12);
+    }
+
+    .video-play-btn svg { color: var(--negro); margin-left: 4px; }
+
+    .video-yt-label {
+      position: absolute;
+      bottom: 0.6rem; right: 0.75rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: rgba(240,236,228,0.55);
+      z-index: 2;
+    }
+
+    .video-info {
+      padding: 1.5rem;
+    }
+
+    .video-titulo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .video-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      color: var(--dorado);
+    }
+
+    /* ══════════════════════════════
+       SHOWS / TRAYECTORIA
+    ══════════════════════════════ */
+    #trayectoria {
+      background: var(--negro);
+    }
+
+    .eventos-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .evento {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 2rem;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid rgba(240,236,228,0.07);
+      align-items: start;
+      transition: background 0.3s;
+    }
+
+    .evento:hover {
+      background: rgba(26,53,80,0.15);
+      padding-left: 1rem;
+      padding-right: 1rem;
+      margin: 0 -1rem;
+    }
+
+    .evento-año {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--dorado);
+      line-height: 1;
+      padding-top: 0.2rem;
+    }
+
+    .evento-nombre {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .evento-lugar {
+      font-size: 0.9rem;
+      color: var(--gris-text);
+    }
+
+    /* ══════════════════════════════
+       CONTACTO
+    ══════════════════════════════ */
+    #contacto {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(26,53,80,0.5) 0%, transparent 60%),
+        var(--azul-prof);
+      text-align: center;
+    }
+
+    .contacto-datos {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .contacto-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .contacto-item a {
+      color: var(--blanco);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contacto-item a:hover { color: var(--dorado); }
+
+    .icon-circle {
+      width: 44px; height: 44px;
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-circle svg { color: var(--dorado); }
+
+    .social-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.7rem 1.4rem;
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--blanco);
+      text-decoration: none;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.2em;
+      font-size: 0.85rem;
+      transition: all 0.3s;
+    }
+
+    .social-btn:hover {
+      background: var(--dorado);
+      color: var(--negro);
+      border-color: var(--dorado);
+    }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      background: var(--negro);
+      border-top: 1px solid rgba(201,168,76,0.12);
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--gris-text);
+    }
+
+    footer span { color: var(--dorado); }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .nav-links a { font-size: 0.75rem; }
+
+      .sobre-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+
+      .videos-grid { grid-template-columns: 1fr; }
+
+      .evento { grid-template-columns: 70px 1fr; gap: 1rem; }
+    }
+
+    @media (max-width: 500px) {
+      .nav-links { display: none; }
+    }
+
+    /* ══════════════════════════════
+       SCROLL ANIMATIONS
+    ══════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a class="nav-brand" href="#hero">Lucila</a>
+    <ul class="nav-links">
+      <li><a href="#sobre">La Banda</a></li>
+      <li><a href="#banda">Integrantes</a></li>
+      <li><a href="#musica">Música</a></li>
+      <li><a href="#trayectoria">Trayectoria</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Blues Rock · Chile</p>
+      <h1 class="hero-logo">
+        Lucila
+        <span>Blues</span>
+      </h1>
+      <p class="hero-sub">Donde la fuerza del blues se funde con la poesía eterna de Gabriela Mistral</p>
+      <div class="hero-cta">
+        <a href="#musica" class="btn btn-primary">Escuchar</a>
+        <a href="#contacto" class="btn btn-ghost">Contrataciones</a>
+      </div>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </section>
+
+  <!-- SOBRE LA BANDA -->
+  <section id="sobre">
+    <div class="container">
+      <div class="sobre-grid">
+        <div class="sobre-img-wrap reveal">
+          <img src="img/logo.png" alt="Lucila Blues" style="width:100%; position:relative; z-index:1; filter: invert(0); padding: 2rem; background: var(--gris-med);" />
+        </div>
+        <div class="sobre-text reveal">
+          <div class="section-header" style="text-align:left; margin-bottom:2rem;">
+            <span class="section-tag">Quiénes somos</span>
+            <h2 class="section-title">Poesía en<br>clave de blues</h2>
+            <div class="divider" style="margin-left:0;"></div>
+          </div>
+          <p>Lucila Blues es una banda chilena de Blues Rock profundamente inspirada por la poesía de Gabriela Mistral, una de las figuras literarias más influyentes del siglo XX. Nuestra música fusiona la fuerza del blues con la profundidad lírica de Mistral, creando una experiencia sonora única que rinde homenaje a su legado poético.</p>
+          <p>Cada uno de nuestros temas originales está impregnado de la esencia de sus versos, reinterpretados a través de la pasión y el alma del Blues Rock.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTEGRANTES -->
+  <section id="banda">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Los músicos</span>
+        <h2 class="section-title">Integrantes</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="miembros-grid">
+
+        <!-- Johana Olivares -->
+        <div class="miembro-card reveal">
+          <img class="miembro-foto" src="img/johana.jpg" alt="Johana Olivares" style="object-position: center top;" />
+          <div class="miembro-overlay">
+            <span class="miembro-rol">Voz · Guitarra · Compositora</span>
+            <h3 class="miembro-nombre">Johana Olivares</h3>
+            <p class="miembro-bio">Líder y alma de Lucila Blues. Formada en fagot en la Escuela de Música de La Serena, ha desarrollado su carrera como cantautora fusionando el blues rock con la obra de Gabriela Mistral. También vocalista en Mistyca y The Travels.</p>
+          </div>
+        </div>
+
+        <!-- Juan Olivares -->
+        <div class="miembro-card reveal">
+          <img class="miembro-foto" src="img/juan.jpg" alt="Juan Olivares" style="object-position: center 15%;" />
+          <div class="miembro-overlay">
+            <span class="miembro-rol">Guitarra · Teclado</span>
+            <h3 class="miembro-nombre">Juan Olivares</h3>
+            <p class="miembro-bio">50 años de trayectoria musical. Formado en guitarra clásica en la Escuela Normal de La Serena, fundador de Los Tattas Rock. Su profunda experiencia define el sonido distintivo de la banda.</p>
+          </div>
+        </div>
+
+        <!-- Daniel Aguirre -->
+        <div class="miembro-card reveal">
+          <img class="miembro-foto" src="img/daniel.jpg" alt="Daniel Aguirre" style="object-position: center 5%;" />
+          <div class="miembro-overlay">
+            <span class="miembro-rol">Batería</span>
+            <h3 class="miembro-nombre">Daniel Aguirre</h3>
+            <p class="miembro-bio">Músico de sesión desde 1993. Formado en piano clásico, ha tocado en el Festival de La Serena, la Pampilla de Coquimbo y giras internacionales. Reconocido como mejor baterista en la bienal del Estadio La Portada.</p>
+          </div>
+        </div>
+
+        <!-- Patricio Chico -->
+        <div class="miembro-card reveal">
+          <img class="miembro-foto" src="img/patricio.jpg" alt="Patricio Chico" style="object-position: center 5%;" />
+          <div class="miembro-overlay">
+            <span class="miembro-rol">Guitarra · Compositor · Productor</span>
+            <h3 class="miembro-nombre">Patricio Chico</h3>
+            <p class="miembro-bio">Compositor y productor especializado en música para cine y televisión. Reconocido en festivales internacionales y docente de música. Aporta su vasta experiencia en producción al sonido de la banda.</p>
+          </div>
+        </div>
+
+        <!-- Francisco Santiago -->
+        <div class="miembro-card reveal">
+          <img class="miembro-foto" src="img/francisco.jpg" alt="Francisco Santiago" style="object-position: center 5%;" />
+          <div class="miembro-overlay">
+            <span class="miembro-rol">Bajo</span>
+            <h3 class="miembro-nombre">Francisco Santiago</h3>
+            <p class="miembro-bio">Profesor de música de la Universidad de La Serena y multiinstrumentista. Su versatilidad como guitarrista y compositor ha enriquecido la identidad y el sonido del blues rock de la banda.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MÚSICA -->
+  <section id="musica">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Nuestra música</span>
+        <h2 class="section-title">Temas originales</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="videos-grid">
+        <div class="video-card reveal">
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=BiUJJxQhy0g" target="_blank" rel="noopener">
+            <img src="https://img.youtube.com/vi/BiUJJxQhy0g/maxresdefault.jpg" alt="Tú en el Universo - Lucila Blues" />
+            <div class="video-play-btn">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <span class="video-yt-label">Ver en YouTube ↗</span>
+          </a>
+          <div class="video-info">
+            <p class="video-label">Tema original</p>
+            <h3 class="video-titulo">Tú en el Universo</h3>
+          </div>
+        </div>
+        <div class="video-card reveal">
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=453phc0b8M8" target="_blank" rel="noopener">
+            <img src="https://img.youtube.com/vi/453phc0b8M8/maxresdefault.jpg" alt="Para no dejarte ir - Lucila Blues" />
+            <div class="video-play-btn">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <span class="video-yt-label">Ver en YouTube ↗</span>
+          </a>
+          <div class="video-info">
+            <p class="video-label">Tema original</p>
+            <h3 class="video-titulo">Para no dejarte ir</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAYECTORIA -->
+  <section id="trayectoria">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Historia</span>
+        <h2 class="section-title">Trayectoria</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="eventos-list">
+        <div class="evento reveal">
+          <div class="evento-año">2022</div>
+          <div>
+            <div class="evento-nombre">Fest Coquimbo Blues 2022</div>
+            <div class="evento-lugar">Coquimbo, Región de Coquimbo</div>
+          </div>
+        </div>
+        <div class="evento reveal">
+          <div class="evento-año">2023</div>
+          <div>
+            <div class="evento-nombre">Pelicana Despierta 2023</div>
+            <div class="evento-lugar">Región de Coquimbo</div>
+          </div>
+        </div>
+        <div class="evento reveal">
+          <div class="evento-año">2024</div>
+          <div>
+            <div class="evento-nombre">II Encuentro Internacional Alcanzando las Estrellas</div>
+            <div class="evento-lugar">Pahiguano, Región de Coquimbo</div>
+          </div>
+        </div>
+        <div class="evento reveal">
+          <div class="evento-año">2024</div>
+          <div>
+            <div class="evento-nombre">Día Internacional del Blues</div>
+            <div class="evento-lugar">Región de Coquimbo</div>
+          </div>
+        </div>
+        <div class="evento reveal">
+          <div class="evento-año">—</div>
+          <div>
+            <div class="evento-nombre">Escenarios locales</div>
+            <div class="evento-lugar">Tierras de Peñuela · Ruta 41 (Vicuña / El Molle) · El Nuevo Peregrino · Calacas Bar (La Serena) · La Mandrágora (Coquimbo)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Contrataciones & booking</span>
+        <h2 class="section-title">Contáctanos</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="contacto-datos">
+        <div class="contacto-item reveal">
+          <div class="icon-circle">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+          </div>
+          <a href="https://wa.me/56987903891">+56 9 8790 3891 (WhatsApp)</a>
+        </div>
+        <div class="contacto-item reveal">
+          <div class="icon-circle">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <a href="mailto:johannaolivaresm5@gmail.com">johannaolivaresm5@gmail.com</a>
+        </div>
+        <div class="social-row reveal">
+          <a href="https://www.instagram.com/lucila_bluesrock" target="_blank" class="social-btn">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+            </svg>
+            @lucila_bluesrock
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2024 <span>Lucila Blues</span> · Blues Rock · La Serena, Chile</p>
+  </footer>
+
+  <script>
+    // Nav scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
